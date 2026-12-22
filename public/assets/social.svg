@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Azmain Elahi, Software Development and Applied Machine Learning">
+  <defs>
+    <linearGradient id="emerald" x1=".2" y1="0" x2=".1" y2="1">
+      <stop stop-color="#020D0B"/>
+      <stop offset=".6" stop-color="#09251F"/>
+      <stop offset="1" stop-color="#030F09"/>
+    </linearGradient>
+    <radialGradient id="lighting" cx=".86" cy=".45" r=".58">
+      <stop stop-color="#096B62" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#096B62" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#emerald)"/>
+  <rect width="1200" height="630" fill="url(#lighting)"/>
+  <g transform="translate(114 85) scale(.45)">
+    <defs>
+      <linearGradient id="ae-arch" gradientUnits="userSpaceOnUse" x1="972" y1="207" x2="1340" y2="16">
+        <stop stop-color="#25AB80"/><stop offset=".53" stop-color="#ACFC74"/><stop offset="1" stop-color="#F6F99B"/>
+      </linearGradient>
+      <linearGradient id="ae-turn" gradientUnits="userSpaceOnUse" x1="1250" y1="38" x2="1565" y2="143">
+        <stop stop-color="#368E66"/><stop offset=".36" stop-color="#4AD593"/><stop offset=".7" stop-color="#F6F99B"/><stop offset="1" stop-color="#52B684"/>
+      </linearGradient>
+      <linearGradient id="ae-arc" gradientUnits="userSpaceOnUse" x1="1450" y1="146" x2="2023" y2="146">
+        <stop stop-color="#25AB80"/><stop offset=".4" stop-color="#ACFC74"/><stop offset=".74" stop-color="#F6F99B"/><stop offset="1" stop-color="#67DC8C"/>
+      </linearGradient>
+    </defs>
+    <g fill="#F4FAF6" fill-rule="evenodd" aria-hidden="true">
+      <path d="M12 480 112 201H178L278 480H209L190 424H98L79 480ZM115 370H173L144 280Z"/>
+      <path d="M292 277H455V321L366 429H457V480H288V437L378 328H292Z"/>
+      <path d="M474 480V277H534V302C546 283 567 272 592 272 619 272 637 284 647 305 661 284 682 272 708 272 749 272 773 300 773 347V480H710V360C710 338 700 326 682 326 663 326 654 340 654 361V480H592V360C592 338 583 326 565 326 546 326 536 340 536 361V480Z" transform="translate(57.6 0) scale(.87 1)"/>
+      <path d="M751 339C755 295 790 272 840 272 896 272 925 298 925 347V480H866V457C854 475 834 485 808 485 770 485 744 462 744 426 744 386 772 367 820 360L864 354V347C864 328 855 319 837 319 820 319 810 326 808 341ZM864 393 833 398C814 401 805 408 805 421 805 432 814 440 829 440 849 440 864 427 864 405Z"/>
+      <path d="M947 277H1011V480H947Z"/>
+      <path d="M1033 480V277H1094V305C1107 283 1130 272 1156 272 1202 272 1227 303 1227 352V480H1164V366C1164 340 1154 327 1132 327 1110 327 1096 343 1096 369V480Z"/>
+      <path d="M1296 201H1480V257H1361V310H1470V365H1361V424H1483V480H1296Z"/>
+      <path d="M1504 197H1567V480H1504Z"/>
+      <path transform="translate(838 0)" d="M751 339C755 295 790 272 840 272 896 272 925 298 925 347V480H866V457C854 475 834 485 808 485 770 485 744 462 744 426 744 386 772 367 820 360L864 354V347C864 328 855 319 837 319 820 319 810 326 808 341ZM864 393 833 398C814 401 805 408 805 421 805 432 814 440 829 440 849 440 864 427 864 405Z"/>
+      <path d="M1784 480V197H1847V303C1860 283 1881 272 1907 272 1953 272 1978 303 1978 352V480H1915V366C1915 340 1905 327 1883 327 1861 327 1847 343 1847 369V480Z"/>
+      <path d="M1999 277H2063V480H1999Z"/>
+    </g>
+    <g aria-hidden="true">
+      <path fill="url(#ae-arc)" d="M1432 95C1520 117 1658 26 1806 54 1924 74 2009 134 2031 218 1987 137 1900 110 1804 105 1685 99 1617 145 1535 144 1494 143 1458 126 1432 95Z"/>
+      <path fill="url(#ae-turn)" d="M1232 33C1358 -5 1393 59 1484 106 1525 127 1550 141 1580 140 1496 159 1406 127 1347 85 1304 54 1277 37 1232 33Z"/>
+      <path fill="url(#ae-arch)" d="M976 221C996 69 1193 -25 1340 30 1252 8 1149 81 1088 114 1034 143 995 176 976 221Z"/>
+    </g>
+    <g fill="#ACFC74" aria-hidden="true">
+      <circle cx="979" cy="230" r="32"/>
+      <circle cx="2031" cy="230" r="32"/>
+      <rect x="2084" y="417" width="63" height="63" rx="4"/>
+    </g>
+  </g>
+  <g font-family="Manrope,Arial,sans-serif" text-anchor="middle">
+    <text x="600" y="390" font-size="40" font-weight="710" letter-spacing="-1.3" fill="#ACFC74">Software Development &amp; Applied Machine Learning</text>
+    <text x="600" y="450" font-size="28" font-weight="600" letter-spacing="-.5" fill="#F4FAF6">Research interests in Bioinformatics and Computational Biology</text>
+    <text x="618" y="540" font-size="24" font-weight="540" fill="#B7CEC5">Dhaka, Bangladesh</text>
+  </g>
+  <g transform="translate(474 518)" stroke="#69DAB4" stroke-width="2" fill="none">
+    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.65"/>
+  </g>
+</svg>

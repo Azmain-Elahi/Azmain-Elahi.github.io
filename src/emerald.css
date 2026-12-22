@@ -1,0 +1,178 @@
+/* Azmain Elahi · Emerald & Lime. Adapted from the approved CSS handoff.
+   The original embedded WebP lives in the homepage-only emerald-ribbon.css. */
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#030F09;
+  --emerald:#09251F;
+  --teal:#096B62;
+  --primary:#ACFC74;
+  --citron:#F6F99B;
+  --ink:#F4FAF6;
+  --on-primary:var(--bg);
+  --muted:#B7CEC5;
+  --card:#0B241D;
+  --panel:#09201B;
+  --border:rgb(193 243 219 / .36);
+  --line:rgb(180 222 200 / .17);
+  --panel-line:rgb(192 242 210 / .18);
+  --hover:#164235;
+  --track:#205043;
+  --sea:#69DAB4;
+  --blue:var(--primary);
+  --art-line:var(--muted);
+  --art-side:var(--teal);
+  --art-shadow:rgb(0 10 6 / .42);
+  --art-soft:var(--emerald);
+  --ae-ink:var(--ink);
+  --ae-blue:var(--primary);
+  --glass: 0.35;
+  --blur:calc(6px + 20px * var(--glass));
+  --edge:rgb(220 255 229 / calc(.092 + .22 * var(--glass)));
+  --sheen:linear-gradient(128deg,
+    rgb(212 255 224 / calc(.039 + .175 * var(--glass))),
+    rgb(168 245 220 / calc(.013 + .07 * var(--glass))) 44%,
+    rgb(90 186 165 / calc(.009 + .03 * var(--glass))) 74%,
+    rgb(188 248 217 / calc(.017 + .080 * var(--glass))));
+  background:var(--bg);
+}
+:root[data-theme="dark"] body {
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse 62% 39rem at 86% 28rem, rgb(0 77 68 / .48), transparent 86%),
+    radial-gradient(ellipse 50% 36rem at 7% 56rem, rgb(11 66 49 / .38), transparent 89%),
+    radial-gradient(ellipse 65% 30rem at 85% 100%, rgb(7 74 64 / .23), transparent 82%),
+    linear-gradient(166deg, #020D0B 0%, #031712 25%, var(--emerald) 60%, var(--bg) 100%);
+  background-repeat:no-repeat;
+}
+:root[data-theme="dark"] :is(main,.hero,.block,.other,.contact,footer) {
+  color:var(--ink);
+  background:transparent;
+  border-color:var(--line);
+}
+
+/* The portrait is the foreground. Only the static light passes behind it. */
+:root[data-theme="dark"] .hero {position:relative; isolation:isolate}
+:root[data-theme="dark"] .hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  max-width:1520px;
+  height:min(49vw,100%,737px);
+  margin:auto;
+  z-index:-1;
+  pointer-events:none;
+  background-image:var(--ribbon-art);
+  background-repeat:no-repeat;
+  background-size:119% auto;
+  background-position:left center;
+  --side:linear-gradient(90deg,transparent 51%,#000 61%,#000 90%,transparent 100%);
+  --ends:linear-gradient(0deg,transparent,#000 18%,#000 87%,transparent);
+  -webkit-mask-image:var(--side),var(--ends);
+  -webkit-mask-composite:source-in;
+  mask-image:var(--side),var(--ends);
+  mask-composite:intersect;
+}
+:root[data-theme="dark"] .hero .portrait img {
+  border:1px solid var(--edge);
+  box-shadow:0 0 0 4px rgb(198 255 199 / .04),0 16px 44px rgb(2 17 10 / .24);
+}
+
+:root[data-theme="dark"] .quick-links :is(.icon-github,.icon-mail) { color:currentColor; }
+
+/* Navigation, controls and glass surfaces */
+:root[data-theme="dark"] .site-header {
+  color:var(--ink);
+  background:#051711;
+  border-bottom:1px solid var(--line);
+}
+:root[data-theme="dark"] :is(.feature,.research-list,.case-intro .figure,.button:not(.primary),.theme-toggle) {
+  color:var(--ink);
+  background:var(--sheen),var(--card);
+  border:1px solid var(--edge);
+  box-shadow:inset 0 1px 0 rgb(230 255 227 / calc(.02 + .14 * var(--glass))),0 18px 36px -23px rgb(0 12 6 / .34);
+}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))) {
+  :root[data-theme="dark"] :is(.site-header,.feature,.research-list,.case-intro .figure,.button:not(.primary),.theme-toggle) {
+    -webkit-backdrop-filter:blur(var(--blur)) saturate(112%);
+    backdrop-filter:blur(var(--blur)) saturate(112%);
+    background:var(--sheen),rgb(5 29 24 / .37);
+  }
+  :root[data-theme="dark"] .site-header {background:var(--sheen),rgb(3 17 13 / .83)}
+}
+:root[data-theme="dark"] .feature .figure {
+  background:rgb(2 23 19 / .56);
+  border-color:var(--panel-line);
+}
+:root[data-theme="dark"] :is(.location,.project-meta,.lead) {color:var(--muted)}
+:root[data-theme="dark"] :is(.text-link,.quick-links a,.field,.focus-line,.footer-inner .inline) {color:var(--primary)}
+:root[data-theme="dark"] .button.primary {
+  color:var(--on-primary);
+  background:linear-gradient(106deg,var(--primary) 38%,#CBFC85);
+  border:1px solid #C6FF9E;
+  box-shadow:inset 0 1px 0 rgb(255 255 206 / .4),0 5px 24px -9px rgb(129 244 79 / .30);
+}
+:root[data-theme="dark"] .button.primary:hover {background:var(--citron)}
+:root[data-theme="dark"] :is(.button:not(.primary),.theme-toggle){border-color:var(--border)}
+:root[data-theme="dark"] :is(.button:not(.primary),.theme-toggle):hover {background:var(--hover);border-color:var(--primary)}
+:root[data-theme="dark"] :is(button,a,summary,dialog):focus-visible {outline:2px solid var(--citron);outline-offset:4px}
+:root[data-theme="dark"] ::selection {background:var(--primary);color:var(--on-primary)}
+:root[data-theme="dark"] .wordmark .ae-ink {fill:var(--ae-ink)}
+:root[data-theme="dark"] .wordmark .ae-node {fill:var(--primary)}
+:root[data-theme="dark"] .wordmark .ae-fold {filter:none}
+:root[data-theme="dark"] .wordmark linearGradient stop {stop-color:#25AB80}
+:root[data-theme="dark"] .wordmark linearGradient stop:nth-child(2) {stop-color:var(--primary)}
+:root[data-theme="dark"] .wordmark linearGradient stop:nth-child(3) {stop-color:var(--citron)}
+:root[data-theme="dark"] .wordmark linearGradient[id$="-arc"] stop:last-child {stop-color:#67DC8C}
+:root[data-theme="dark"] .wordmark linearGradient[id$="-turn"] stop:first-child {stop-color:#368E66}
+:root[data-theme="dark"] .wordmark linearGradient[id$="-turn"] stop:nth-child(2) {stop-color:#4AD593}
+:root[data-theme="dark"] .wordmark linearGradient[id$="-turn"] stop:last-child {stop-color:#52B684}
+
+:root[data-theme="dark"] .wordmark .ae-sweep use:first-of-type {stroke:var(--citron)}
+:root[data-theme="dark"] .wordmark .ae-sweep use:last-of-type {stroke:var(--ink)}
+:root[data-theme="dark"] .wordmark:is(.is-engaged,:has(:focus-visible),:active) .ae-terminal {fill:var(--citron)}
+:root[data-theme="dark"] :is(.text-link, .quick-links a, .field, .footer-inner .inline):hover {color:var(--citron)}
+:root[data-theme="dark"] .image-dialog::backdrop {background:rgb(0 12 9 / .82)}
+:root[data-theme="dark"] .module.active {
+  --soft:var(--hover);
+  --side:var(--sea);
+}
+:root[data-theme="dark"] .filters button[aria-pressed="true"] {background:var(--primary);color:var(--on-primary)}
+:root[data-theme="dark"] .metric + .metric .track > span {
+  background:repeating-linear-gradient(-50deg, transparent 0 4px, var(--panel) 4px 5px),var(--sea);
+}
+:root[data-theme="dark"] .metric + .metric dd {color:var(--sea)}
+
+:root[data-theme="dark"] .research-row:hover h3 {color:var(--citron)}
+
+/* Keep the bright part of the fold beside the portrait at narrower widths. */
+@media (min-width:761px) and (max-width:1300px) {
+  :root[data-theme="dark"] .hero::before {
+    height:min(54vw,100%);
+    background-size:124% auto;
+    --side:linear-gradient(90deg,transparent 54%,#000 65%,#000 94%,transparent);
+  }
+}
+@media (max-width:760px) {
+  :root[data-theme="dark"] .hero::before {
+    top:auto;
+    width:100%;
+    height:calc(min(70vw,301px) + 86px);
+    background-size:auto 120%;
+    background-position:65% center;
+    --side:linear-gradient(90deg,transparent,#000 15%,#000 90%,transparent);
+    --ends:linear-gradient(0deg,transparent,#000 21%,#000 79%,transparent);
+  }
+  :root[data-theme="dark"] .feature {--blur:9px}
+  :root[data-theme="dark"] #site-nav {background:var(--card)}
+}
+@media (prefers-reduced-data:reduce), (forced-colors:active), print {
+  :root[data-theme="dark"] .hero::before {display:none}
+}
+@media (prefers-reduced-transparency:reduce), (forced-colors:active), print {
+  :root[data-theme="dark"] :is(.site-header,.feature,.research-list,.figure,.button:not(.primary),.theme-toggle) {
+    -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);box-shadow:none;
+  }
+}

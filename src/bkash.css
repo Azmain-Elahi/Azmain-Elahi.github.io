@@ -1,0 +1,261 @@
+/* The wide feature completes the two-column Selected work grid. */
+.selected .privacy-feature {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  grid-template: auto / minmax(0, 1.22fr) minmax(0, 1fr);
+  margin-top: 20px;
+  gap: 4%;
+  align-items: center;
+  overflow: hidden;
+}
+.privacy-feature .feature-copy { align-self: center; }
+.privacy-feature .field::after { display: none; }
+.privacy-feature .actions, .privacy-lead .actions { margin-top: 26px; gap: 12px; }
+.privacy-feature .button { padding-inline: 16px; }
+.preview-link { display: block; border-radius: 16px; }
+
+/* Two original screens on the same scale, framed without a filter or overlay. */
+.privacy-preview {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 514px);
+  aspect-ratio: 1;
+  margin: auto;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+}
+.preview-link .privacy-preview { width: min(100%, 386px); }
+.privacy-preview::before, .privacy-preview::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.privacy-preview::before {
+  inset: -7% -2%;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--primary) 22%, transparent) .9px, transparent 1.1px) 50% / 19px 19px,
+    radial-gradient(ellipse, var(--art-side), transparent 68%);
+  mask-image: radial-gradient(ellipse, #000 30%, transparent 73%);
+}
+.privacy-preview::after {
+  width: 98%;
+  height: 68%;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--sea) 40%, transparent);
+  transform: rotate(-33deg);
+  box-shadow: 0 0 0 17px var(--ring), 0 0 0 34px var(--ring);
+  --ring: color-mix(in srgb, var(--sea) 5%, transparent);
+}
+.privacy-device {
+  grid-area: 1 / 1;
+  width: 42%;
+  padding: 1.1%;
+  background: linear-gradient(133deg, #536866, #101918 13%, #19211e 72%, #54746b);
+  border: 1px solid #829891;
+  border-radius: 5cqi;
+  box-shadow: inset 0 0 0 .65cqi #0b1110, 0 2.8cqi 6cqi -2cqi rgb(0 13 10 / .46);
+  transform: translate(-48%, -3%) rotate(-9deg) scale(.93);
+  transition: transform 320ms ease-out;
+}
+.privacy-device + .privacy-device { transform: translate(40%, 3%) rotate(6deg); }
+.privacy-device img { width: 100%; height: auto; border-radius: 3.85cqi; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .preview-link:hover .privacy-device { transform: translate(-51%, -4%) rotate(-10deg) scale(.93); }
+  .preview-link:hover .privacy-device + .privacy-device { transform: translate(43%, 1%) rotate(5deg); }
+}
+
+/* Case study opening and credits */
+main:has(.privacy-overview) { overflow-x: clip; } /* The tilted artwork reaches past narrow screens. */
+.privacy-lead {
+  align-items: center;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 4%;
+  padding-block: 12px 42px;
+}
+.privacy-lead .case-title { margin: 0; }
+.privacy-lead h1 { margin: 19px 0 26px; font-size: clamp(2.35rem, 4.34vw, 3.75rem); }
+.privacy-lead p { max-width: 50ch; text-wrap: pretty; }
+.privacy-lead .privacy-question {
+  font-size: clamp(1.18rem, 1.72vw, 1.42rem);
+  font-weight: 630;
+  line-height: 1.4;
+  letter-spacing: -.024em;
+  color: var(--ink);
+  margin-bottom: 12px;
+  max-width: 38ch;
+}
+.privacy-credits {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.1fr;
+  gap: 26px;
+  padding-block: 26px 30px;
+  border-top: 1px solid var(--line);
+}
+.privacy-credits dt, .privacy-pair b {
+  color: var(--primary);
+  font: .82rem/1.45 var(--mono);
+}
+.privacy-credits dd { margin-top: 6px; color: var(--ink); font-size: 1rem; font-weight: 630; }
+.privacy-overview + .case-body .contents a[aria-current] { color: var(--primary); }
+
+/* Research and evaluation */
+.prose #research { padding-bottom: 0; } /* Undo the home page section spacing. */
+.privacy-counts, .privacy-testing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-block: 24px;
+}
+.privacy-counts > div { display: flex; align-items: center; gap: 15px; }
+.privacy-counts dd, .privacy-testing strong {
+  color: var(--primary);
+  font: 500 clamp(2rem, 3.25vw, 2.8rem)/1.2 var(--mono);
+  letter-spacing: -.06em;
+}
+.privacy-counts dd { order: -1; }
+.privacy-counts dt, .privacy-testing > div > span { font-size: .97rem; line-height: 1.42; font-weight: 640; }
+.privacy-chart { margin: 25px 0 22px; background: var(--sheen, none), var(--panel); }
+.privacy-decisions { counter-reset: decisions; }
+.privacy-decisions div { position: relative; padding-left: 46px; }
+.privacy-decisions dt::before {
+  counter-increment: decisions;
+  content: counter(decisions, decimal-leading-zero) / '';
+  position: absolute;
+  left: 0;
+  top: .25em;
+  font: 1rem/1.4 var(--mono);
+  color: var(--primary);
+}
+.privacy-testing {
+  background: var(--sheen, none), var(--panel);
+  border: 1px solid var(--panel-line);
+  border-radius: 16px;
+  padding: clamp(20px, 3vw, 32px);
+  gap: 9%;
+}
+.privacy-testing > div { display: grid; grid-template-rows: auto 1fr auto; gap: 12px; }
+.privacy-testing small { color: var(--muted); font-size: .56em; letter-spacing: -.04em; }
+.privacy-attempts { display: grid; grid-template-columns: repeat(30, 1fr); gap: 2px; height: 13px; }
+.privacy-attempts i { border-radius: 1px; background: var(--track); }
+.privacy-attempts .completed { background: var(--primary); }
+.privacy-testing > div + div strong { color: light-dark(var(--primary), var(--sea)); }
+.privacy-testing .track span { background: light-dark(var(--primary), var(--sea)); }
+
+/* Comparison and screen gallery */
+.privacy-switch { display: none; }
+.is-ready .privacy-switch {
+  display: flex;
+  padding: 5px;
+  gap: 4px;
+  margin-top: 22px;
+  border: 1px solid var(--panel-line);
+  border-radius: 13px;
+  background: var(--panel);
+}
+.privacy-switch button {
+  flex: 1 auto;
+  min-height: 44px;
+  padding: 7px;
+  color: var(--muted);
+  font: 670 .91rem/1.3 var(--sans);
+  border-radius: 8px;
+}
+.privacy-switch button:hover { background: var(--card); color: var(--primary); }
+.privacy-switch button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+.privacy-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 5%;
+  margin: 26px 0;
+}
+.privacy-pair figure { display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+.privacy-pair figcaption { color: var(--muted); font-size: .925rem; line-height: 1.52; }
+.privacy-pair figcaption span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--ink);
+  font-weight: 720;
+  font-size: 1.03rem;
+  margin-bottom: 6px;
+}
+.privacy-pair b { text-transform: uppercase; letter-spacing: .045em; font-size: .74rem; }
+.privacy-pair [data-screen="original"] b { color: var(--muted); }
+.privacy-pair a {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 298px);
+  margin-inline: auto;
+  cursor: zoom-in;
+  font-size: .9rem;
+  font-weight: 680;
+  border-radius: 16px;
+}
+.privacy-pair a span { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.privacy-pair a:hover svg { transform: scale(1.12); }
+.privacy-screen { width: 100%; height: auto; }
+.privacy-pair img { border-radius: 16px; box-shadow: 0 0 0 1px var(--border), 0 10px 25px -14px var(--art-shadow); }
+.is-ready .privacy-pair figure { animation: screen-in var(--duration) ease-out; }
+@keyframes screen-in { from { opacity: .4; } }
+.privacy-gallery .actions { gap: 12px 26px; }
+.privacy-gallery .privacy-hint { font-size: .87rem; line-height: 1.55; margin-top: 12px; }
+
+/* Shared zoom dialog, with an independently scrollable image */
+.image-dialog:has(.privacy-screen) { width: min(96vw, 550px); max-height: 96dvh; padding: 0; }
+.image-dialog:has(.privacy-screen) .dialog-head { position: static; min-height: 62px; padding-inline: 16px 8px; }
+.image-dialog:has(.privacy-screen) h2 { font-size: 1rem; }
+.privacy-zoom { margin-left: auto; font-size: .875rem; font-weight: 680; min-height: 44px; flex: none; color: var(--primary); }
+.privacy-zoom + .dialog-close { flex: none; display: inline-flex; }
+.dialog-content:has(.privacy-screen) { padding: 0; overflow: auto; max-height: calc(96dvh - 74px); outline-offset: -3px; }
+.dialog-content.full-size .privacy-screen { width: 780px; }
+
+@media (max-width: 1000px) {
+  .selected .privacy-feature { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); }
+  .privacy-feature .actions, .privacy-lead .actions { gap: 9px; }
+  .privacy-feature .button, .privacy-lead .button { font-size: .87rem; padding-inline: 12px; gap: 8px; }
+  .privacy-credits { gap: 18px; }
+}
+@media (max-width: 950px) {
+  .privacy-overview + .case-body .prose { width: 100%; margin-inline: auto; }
+}
+@media (max-width: 760px) {
+  .selected .privacy-feature, .privacy-lead { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .selected .privacy-feature { margin-top: 18px; }
+  .privacy-lead { padding: 20px 0 30px; }
+  .privacy-lead .field { font-size: .82rem; }
+  .privacy-lead h1 { font-size: clamp(2.1rem, 9.65vw, 3.15rem); margin: 15px 0 20px; }
+  .privacy-lead p { font-size: 1rem; }
+  .privacy-preview { width: min(100%, 378px); }
+  .privacy-credits { padding-block: 20px; grid-template-columns: 1fr; gap: 15px; }
+  .privacy-credits dd { margin-top: 2px; font-size: .95rem; }
+  .privacy-overview + .case-body .contents { display: flex; column-gap: 18px; }
+  .privacy-overview + .case-body .contents a { font-size: .875rem; }
+  .privacy-feature .actions { display: flex; }
+  .privacy-feature .button { flex: 1 auto; }
+}
+@media (max-width: 640px) {
+  .privacy-counts { gap: 16px; }
+  .privacy-counts > div { flex-direction: column; align-items: start; gap: 6px; }
+  .privacy-counts dt { font-size: .9rem; }
+  .privacy-decisions div { padding-left: 34px; }
+  .privacy-testing { grid-template-columns: 1fr; gap: 24px; }
+  .privacy-testing > div { gap: 8px; }
+  .is-ready .privacy-switch { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .privacy-switch button { font-size: .825rem; padding-inline: 3px; }
+  .privacy-pair { grid-template-columns: minmax(0, 1fr); margin: 20px 0; }
+  .privacy-pair a { width: min(100%, 390px); }
+  .privacy-pair figcaption { min-height: 6.8em; }
+  .privacy-gallery .actions { display: flex; }
+  .image-dialog:has(.privacy-screen) .dialog-head { padding-inline: 10px 3px; gap: 4px; }
+  .image-dialog:has(.privacy-screen) h2 { font-size: .89rem; }
+}
+@media (max-width: 389px) {
+  .privacy-lead .button { padding-inline: 9px; font-size: .81rem; gap: 6px; }
+  .privacy-feature .field { letter-spacing: 0; }
+}
+@media (forced-colors: active) {
+  .privacy-switch button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+}

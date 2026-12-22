@@ -1,0 +1,34 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8f8f5, #030f09);
+  --ink: light-dark(#101b30, #f4faf6);
+  --muted: light-dark(#49566a, #b7cec5);
+  --blue: light-dark(#184cdb, #acfc74);
+  --primary: var(--blue);
+  --on-primary: light-dark(#fff, #030f09);
+  --sea: light-dark(#00aeb4, #69dab4);
+  --hover: light-dark(#1038ae, #f6f99b);
+  --line: light-dark(#d6d9dd, #294339);
+  --border: light-dark(#b6bdc7, #567669);
+  --card: light-dark(#fff, #0b241d);
+  --panel: light-dark(#eef3fe, #09201b);
+  --panel-line: light-dark(#d1dcf4, #304e42);
+  --track: light-dark(#d9e2f7, #205043);
+  --art-line: light-dark(#53678a, #b7cec5);
+  --art-side: light-dark(#c6d5f0, #096b62);
+  --art-soft: light-dark(#dde8fb, #09251f);
+  --art-shadow: light-dark(#d9e4f8, #04130c);
+  --mono: 'IBM Plex Mono', Consolas, monospace;
+  --sans: Manrope, 'Segoe UI', Arial, sans-serif;
+  --duration: 190ms;
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0s; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

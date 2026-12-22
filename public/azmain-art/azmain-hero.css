@@ -1,0 +1,66 @@
+/* The light theme keeps its Jamuna print. Dark mode supplies its own ribbon. */
+.hero { overflow: clip; }
+:root[data-theme="dark"] .hero > .hero-grid > .portrait::before { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero > .hero-grid > .portrait::before { display: none; }
+}
+.hero > .hero-grid > .portrait {
+  isolation: isolate;
+  position: relative;
+}
+.hero > .hero-grid > .hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.hero > .hero-grid > .portrait::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  inset: -11% -30%;
+  background-image: url("./jamuna.webp");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 220% auto;
+  opacity: .76;
+  /* Soften the edges of the print at the copy and at the section rules. */
+  --ae-x: linear-gradient(to right,transparent 7.5%, #000 14%, #000 93%, transparent 100%);
+  --ae-y: linear-gradient(to bottom,transparent 2%, #000 12%, #000 88%, transparent 98%);
+  -webkit-mask-image: var(--ae-x), var(--ae-y);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--ae-x), var(--ae-y);
+  mask-composite: intersect;
+}
+
+/* Taller tablet photo and less space between copy and image. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero > .hero-grid > .portrait::before {
+    inset: -10% -18%;
+    background-size: 220% 100%;
+    --ae-x: linear-gradient(to right,transparent 9%, #000 14%, #000 94%, transparent 99%);
+    --ae-y: linear-gradient(to bottom,transparent, #000 10%, #000 90%,transparent);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 950px) {
+  .hero > .hero-grid > .portrait::before {
+    inset: -4% -33%;
+    --ae-x: linear-gradient(to right, transparent 3%, #000 10%, #000 94%, transparent 99%);
+    --ae-y: linear-gradient(to bottom, transparent 4%, #000 13%, #000 86%, transparent 91%);
+    transform: rotate(90deg);
+    background-size: 220% auto;
+  }
+}
+
+/* Place the accents across the top and bottom of the stacked photo. */
+@media (max-width: 760px) {
+  .hero > .hero-grid > .portrait::before {
+    inset: -10% -14%;
+    transform: rotate(90deg);
+    background-size: 220% auto;
+    --ae-x: linear-gradient(to right,transparent 2.5%, #000 7%, #000 93%, transparent 97.5%);
+  }
+}
+@media (forced-colors:active), print {
+  .hero > .hero-grid > .portrait::before { display:none; }
+}

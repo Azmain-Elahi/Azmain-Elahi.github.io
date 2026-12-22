@@ -1,0 +1,15 @@
+node_modules/
+.astro/
+.sites/
+.cache/
+*.tar.gz
+*.tar
+*.log
+qa/
+dist/
+
+# Private working notes and unused originals
+CONTENT_NEEDED.md
+.openai/
+output/imagegen/
+public/assets/azmain-elahi-portrait.png
